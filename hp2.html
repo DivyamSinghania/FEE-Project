@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBus - Book Your Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3a86ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3a86ff;
+        }
+
+        .account-btn {
+            background: none;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .account-btn:hover {
+            color: #3a86ff;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .search-container {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-field i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .search-field input, .search-field select {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .search-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .date-options {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .date-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .date-btn.active {
+            background-color: #3a86ff;
+            color: white;
+            border-color: #3a86ff;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #3a86ff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #3a86ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #2667cc;
+        }
+
+        /* Bus Cards */
+        .bus-cards {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .bus-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bus-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bus-route {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bus-route i {
+            color: #3a86ff;
+        }
+
+        .bus-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .bus-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bus-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .bus-info div {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .book-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: #3a86ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: #2667cc;
+        }
+
+        /* Popup */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            z-index: 1000;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            z-index: 1001;
+            display: none;
+        }
+
+        .popup.active {
+            display: block;
+        }
+
+        .popup-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-header h2 {
+            color: #3a86ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .name-fields {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .name-fields .form-group {
+            flex: 1;
+        }
+
+        .name-fields .form-group:nth-child(2) {
+            flex: 0.8;
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #3a86ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #2667cc;
+        }
+
+        .toggle-form {
+            background: none;
+            border: none;
+            color: #3a86ff;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: #3a86ff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #3a86ff;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .name-fields {
+                flex-direction: column;
+            }
+
+            .name-fields .form-group:nth-child(2) {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                display: none;
+            }
+
+            .popup {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SwiftBus</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+            <button class="account-btn" id="accountBtn">Account</button>
+        </div>
+        <button class="account-btn mobile-account-btn" id="mobileAccountBtn">Account</button>
+    </nav>
+
+    <!-- Search Section -->
+
+    
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-row">
+                <div class="search-field">
+                    <label for="from">From</label>
+                    <input type="text" id="from" placeholder="Enter departure location">
+                </div>
+                <div class="search-field">
+                    <label for="to">To</label>
+                    <input type="text" id="to" placeholder="Enter destination">
+                </div>
+            </div>
+            <div class="search-row">
+                <div class="search-field">
+                    <label for="date">Date of Journey</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="search-field">
+                    <label>Quick Select</label>
+                    <div class="date-options">
+                        <button class="date-btn active" id="todayBtn">Today</button>
+                        <button class="date-btn" id="tomorrowBtn">Tomorrow</button>
+                    </div>
+                </div>
+            </div>
+            <div class="toggle-container">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="womenOnly">
+                    <span class="slider"></span>
+                </label>
+                <span>Booking for women</span>
+            </div>
+            <button class="search-btn">Search buses</button>
+        </div>
+    </section>
+
+    <!-- Bus Cards -->
+    <section class="bus-cards">
+        <div class="bus-card">
+            <div class="bus-header">
+                <div class="bus-route">
+                    <i>🚌</i>
+                    <div>
+                        <div>New York → Boston</div>
+                        <div class="bus-time">Estimated arrival: 4h 30m</div>
+                    </div>
+                </div>
+                <div class="bus-price">$45</div>
+            </div>
+            <div class="bus-details">
+                <div class="bus-info">
+                    <div><i>⏰</i> 8:00 AM</div>
+                    <div><i>🛣️</i> Express</div>
+                    <div><i>🪑</i> 12 seats left</div>
+                </div>
+                <button class="book-btn">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bus-card">
+            <div class="bus-header">
+                <div class="bus-route">
+                    <i>🚌</i>
+                    <div>
+                        <div>Los Angeles → San Francisco</div>
+                        <div class="bus-time">Estimated arrival: 6h 15m</div>
+                    </div>
+                </div>
+                <div class="bus-price">$65</div>
+            </div>
+            <div class="bus-details">
+                <div class="bus-info">
+                    <div><i>⏰</i> 10:30 AM</div>
+                    <div><i>🛣️</i> Luxury</div>
+                    <div><i>🪑</i> 5 seats left</div>
+                </div>
+                <button class="book-btn">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bus-card">
+            <div class="bus-header">
+                <div class="bus-route">
+                    <i>🚌</i>
+                    <div>
+                        <div>Chicago → Detroit</div>
+                        <div class="bus-time">Estimated arrival: 4h 45m</div>
+                    </div>
+                </div>
+                <div class="bus-price">$38</div>
+            </div>
+            <div class="bus-details">
+                <div class="bus-info">
+                    <div><i>⏰</i> 2:00 PM</div>
+                    <div><i>🛣️</i> Standard</div>
+                    <div><i>🪑</i> 20 seats left</div>
+                </div>
+                <button class="book-btn">Book Now</button>
+            </div>
+        </div>
+    </section>
+    <!-- Popup Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Signup Popup -->
+    <div class="popup" id="signupPopup">
+        <div class="popup-header">
+            <h2>Create Account</h2>
+            <p>Join SwiftBus to book your tickets easily</p>
+        </div>
+        <form id="signupForm">
+            <div class="name-fields">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="John" required>
+                </div>
+                <div class="form-group">
+                    <label for="middleName">Middle Name</label>
+                    <input type="text" id="middleName" placeholder="M.">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Doe" required>
+                </div>
+            </div>
+            <div class="name-fields">
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 (123) 456-7890" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="Your city" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="••••••••" required>
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="submit-btn">Sign Up</button>
+                <p>Already have an account? <button type="button" class="toggle-form" id="showLogin">Login</button></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Login Popup -->
+    <div class="popup" id="loginPopup">
+        <div class="popup-header">
+            <h2>Welcome Back</h2>
+            <p>Login to your SwiftBus account</p>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email or Phone Number</label>
+                <input type="text" id="loginEmail" placeholder="john@example.com or +1 (123) 456-7890" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="submit-btn">Login</button>
+                <p>Don't have an account? <button type="button" class="toggle-form" id="showSignup">Sign Up</button></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>SwiftBus</h3>
+                <p>Your journey, our priority. Book buses easily and travel comfortably across the country.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: info@swiftbus.com</li>
+                    <li>Phone: +1 (800) 123-4567</li>
+                    <li>Address: 123 Bus Lane, Transit City</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 SwiftBus. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Account Popup Toggle
+        const accountBtn = document.getElementById('accountBtn');
+        const mobileAccountBtn = document.getElementById('mobileAccountBtn');
+        const overlay = document.getElementById('overlay');
+        const signupPopup = document.getElementById('signupPopup');
+        const loginPopup = document.getElementById('loginPopup');
+        const showLogin = document.getElementById('showLogin');
+        const showSignup = document.getElementById('showSignup');
+
+        function togglePopup() {
+            overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
+            signupPopup.style.display = signupPopup.style.display === 'block' ? 'none' : 'block';
+            loginPopup.style.display = 'none';
+        }
+
+        accountBtn.addEventListener('click', togglePopup);
+        mobileAccountBtn.addEventListener('click', togglePopup);
+        overlay.addEventListener('click', togglePopup);
+
+        showLogin.addEventListener('click', () => {
+            signupPopup.style.display = 'none';
+            loginPopup.style.display = 'block';
+        });
+
+        showSignup.addEventListener('click', () => {
+            loginPopup.style.display = 'none';
+            signupPopup.style.display = 'block';
+        });
+
+        // Date Picker
+        const todayBtn = document.getElementById('todayBtn');
+        const tomorrowBtn = document.getElementById('tomorrowBtn');
+        const dateInput = document.getElementById('date');
+
+        function setDate(days) {
+            const today = new Date();
+            today.setDate(today.getDate() + days);
+            const formattedDate = today.toISOString().split('T')[0];
+            dateInput.value = formattedDate;
+        }
+
+        todayBtn.addEventListener('click', () => {
+            setDate(0);
+            todayBtn.classList.add('active');
+            tomorrowBtn.classList.remove('active');
+        });
+
+        tomorrowBtn.addEventListener('click', () => {
+            setDate(1);
+            tomorrowBtn.classList.add('active');
+            todayBtn.classList.remove('active');
+        });
+
+        // Set today's date by default
+        setDate(0);
+
+        // Form Submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Signup successful! Please login.');
+            signupPopup.style.display = 'none';
+            loginPopup.style.display = 'block';
+            this.reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful!');
+            togglePopup();
+            this.reset();
+        });
+    </script>
+</body>
+</html>
