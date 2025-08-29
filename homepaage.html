@@ -12,12 +12,12 @@
         }
         
         .bus-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
         .bus-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         }
         
         .date-input::-webkit-calendar-picker-indicator {
@@ -45,7 +45,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: #ccc;
+            background-color: #e2e8f0;
             transition: .4s;
             border-radius: 24px;
         }
@@ -63,7 +63,7 @@
         }
         
         input:checked + .slider {
-            background-color: #3b82f6;
+            background-color: #20c997;
         }
         
         input:checked + .slider:before {
@@ -88,18 +88,17 @@
     </style>
 </head>
 <body class="font-sans bg-gray-50">
-    <!-- Navigation Bar -->
     <nav class="bg-white shadow-md py-4 px-6 flex items-center justify-between">
         <div class="flex items-center">
-            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">SB</div>
+            <div class="w-10 h-10 bg-[#20c997] rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">SB</div>
             <h1 class="text-xl font-bold text-gray-800">SwiftBus</h1>
         </div>
         
         <div class="hidden md:flex space-x-6">
-            <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
-            <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
-            <a href="#" class="text-gray-700 hover:text-blue-600">Routes</a>
-            <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
+            <a href="#" class="text-gray-700 hover:text-[#20c997]">Home</a>
+            <a href="#" class="text-gray-700 hover:text-[#20c997]">About</a>
+            <a href="#" class="text-gray-700 hover:text-[#20c997]">Routes</a>
+            <a href="#" class="text-gray-700 hover:text-[#20c997]">Contact</a>
         </div>
         
         <div class="flex items-center">
@@ -116,9 +115,7 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
     <main class="container mx-auto px-4 py-8">
-        <!-- Search Section -->
         <section class="mb-12">
             <div class="search-container bg-white rounded-xl p-6 max-w-6xl mx-auto">
                 <h2 class="text-xl font-semibold text-gray-800 mb-6">Book Your Bus Ticket</h2>
@@ -132,7 +129,7 @@
                                     <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                                 </svg>
                             </div>
-                            <input type="text" class="pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Departure city">
+                            <input type="text" class="pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#fd7e14] focus:border-[#fd7e14]" placeholder="Departure city">
                         </div>
                     </div>
                     
@@ -144,7 +141,7 @@
                                     <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                                 </svg>
                             </div>
-                            <input type="text" class="pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Destination city">
+                            <input type="text" class="pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#fd7e14] focus:border-[#fd7e14]" placeholder="Destination city">
                         </div>
                     </div>
                     
@@ -156,7 +153,7 @@
                                     <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
                                 </svg>
                             </div>
-                            <input type="date" class="date-input pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <input type="date" class="date-input pl-10 w-full rounded-lg border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#fd7e14] focus:border-[#fd7e14]">
                         </div>
                     </div>
                 </div>
@@ -179,18 +176,16 @@
                     </div>
                 </div>
                 
-                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition duration-200">
+                <button class="w-full bg-[#20c997] hover:bg-[#1f977d] text-white font-medium py-3 px-4 rounded-lg transition duration-200">
                     Search Buses
                 </button>
             </div>
         </section>
         
-        <!-- Available Buses Section -->
         <section>
             <h2 class="text-2xl font-bold text-gray-800 mb-6">Available Buses</h2>
             
             <div class="space-y-6">
-                <!-- Bus Card 1 -->
                 <div class="bus-card bg-white rounded-xl shadow-md overflow-hidden p-6">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                         <div class="mb-4 md:mb-0">
@@ -210,17 +205,16 @@
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
                             <div class="mb-2 sm:mb-0">
-                                <span class="text-xl font-bold text-blue-600">$29</span>
+                                <span class="text-xl font-bold text-[#20c997]">$29</span>
                                 <span class="text-sm text-gray-500">/seat</span>
                             </div>
-                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                            <button class="bg-[#20c997] hover:bg-[#1f977d] text-white font-medium py-2 px-4 rounded-lg transition duration-200">
                                 Book Now
                             </button>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Bus Card 2 -->
                 <div class="bus-card bg-white rounded-xl shadow-md overflow-hidden p-6">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                         <div class="mb-4 md:mb-0">
@@ -240,17 +234,16 @@
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
                             <div class="mb-2 sm:mb-0">
-                                <span class="text-xl font-bold text-blue-600">$24</span>
+                                <span class="text-xl font-bold text-[#20c997]">$24</span>
                                 <span class="text-sm text-gray-500">/seat</span>
                             </div>
-                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                            <button class="bg-[#20c997] hover:bg-[#1f977d] text-white font-medium py-2 px-4 rounded-lg transition duration-200">
                                 Book Now
                             </button>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Bus Card 3 -->
                 <div class="bus-card bg-white rounded-xl shadow-md overflow-hidden p-6">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                         <div class="mb-4 md:mb-0">
@@ -270,10 +263,10 @@
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
                             <div class="mb-2 sm:mb-0">
-                                <span class="text-xl font-bold text-blue-600">$39</span>
+                                <span class="text-xl font-bold text-[#20c997]">$39</span>
                                 <span class="text-sm text-gray-500">/seat</span>
                             </div>
-                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                            <button class="bg-[#20c997] hover:bg-[#1f977d] text-white font-medium py-2 px-4 rounded-lg transition duration-200">
                                 Book Now
                             </button>
                         </div>
@@ -283,13 +276,12 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-12 mt-16">
+    <footer class="bg-[#1f2937] text-white py-12 mt-16">
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
                     <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">SB</div>
+                        <div class="w-10 h-10 bg-[#20c997] rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">SB</div>
                         <h3 class="text-xl font-bold">SwiftBus</h3>
                     </div>
                     <p class="text-gray-400">Making travel comfortable, affordable and convenient for everyone.</p>
@@ -363,10 +355,10 @@
                 const today = new Date();
                 const formattedDate = today.toISOString().split('T')[0];
                 document.querySelector('.date-input').value = formattedDate;
-                todayBtn.classList.add('bg-blue-100', 'text-blue-600');
+                todayBtn.classList.add('bg-[#20c997]', 'text-white');
                 todayBtn.classList.remove('bg-gray-100', 'text-gray-800');
                 tomorrowBtn.classList.add('bg-gray-100', 'text-gray-800');
-                tomorrowBtn.classList.remove('bg-blue-100', 'text-blue-600');
+                tomorrowBtn.classList.remove('bg-[#20c997]', 'text-white');
             });
             
             tomorrowBtn.addEventListener('click', function() {
@@ -374,10 +366,10 @@
                 tomorrow.setDate(tomorrow.getDate() + 1);
                 const formattedDate = tomorrow.toISOString().split('T')[0];
                 document.querySelector('.date-input').value = formattedDate;
-                tomorrowBtn.classList.add('bg-blue-100', 'text-blue-600');
+                tomorrowBtn.classList.add('bg-[#20c997]', 'text-white');
                 tomorrowBtn.classList.remove('bg-gray-100', 'text-gray-800');
                 todayBtn.classList.add('bg-gray-100', 'text-gray-800');
-                todayBtn.classList.remove('bg-blue-100', 'text-blue-600');
+                todayBtn.classList.remove('bg-[#20c997]', 'text-white');
             });
             
             // Initialize today as active
